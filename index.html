@@ -40,12 +40,25 @@
     background: #0d0606;
     transition: opacity 0.9s ease, visibility 0.9s ease;
   }
-  #curtain-screen.gone { opacity: 0; visibility: hidden; pointer-events: none; }
+  #curtain-screen.gone {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
   .curtain-panel {
     position: absolute;
-    top: 0; bottom: 0;
+    top: 0;
+    bottom: 0;
     width: 52%;
-    background: repeating-linear-gradient(90deg, #3a0407 0px, #7f0c12 18px, #b81d24 34px, #5e070c 52px, #2b0305 68px);
+    background:
+      repeating-linear-gradient(
+        90deg,
+        #3a0407 0px,
+        #7f0c12 18px,
+        #b81d24 34px,
+        #5e070c 52px,
+        #2b0305 68px
+      );
     box-shadow: inset 0 0 80px rgba(0,0,0,0.65);
     transition: transform 1.4s cubic-bezier(0.76, 0, 0.24, 1);
     z-index: 2;
@@ -55,41 +68,83 @@
   #curtain-screen.open .curtain-panel.left { transform: translateX(-102%); }
   #curtain-screen.open .curtain-panel.right { transform: translateX(102%); }
   .curtain-glow {
-    position: absolute; inset: 0;
+    position: absolute;
+    inset: 0;
     background: radial-gradient(circle at 50% 42%, rgba(255,190,120,0.22), transparent 62%);
-    z-index: 3; pointer-events: none; transition: opacity 0.8s ease;
+    z-index: 3;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
   }
   #curtain-screen.open .curtain-glow { opacity: 0; }
   .curtain-content {
-    position: relative; z-index: 5; text-align: center; padding: 1.5rem; max-width: 680px;
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    padding: 1.5rem;
+    max-width: 680px;
     transition: opacity 0.6s ease, transform 0.8s ease;
   }
-  #curtain-screen.open .curtain-content { opacity: 0; transform: scale(0.92); }
+  #curtain-screen.open .curtain-content {
+    opacity: 0;
+    transform: scale(0.92);
+  }
   .flip-box {
     background: linear-gradient(180deg, #1b1717 0%, #110d0d 50%, #241e1e 51%, #141010 100%);
     border: 1px solid rgba(255,215,160,0.28);
     box-shadow: 0 12px 26px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12);
-    border-radius: 14px; min-width: 66px; padding: 14px 10px; position: relative;
+    border-radius: 14px;
+    min-width: 66px;
+    padding: 14px 10px;
+    position: relative;
   }
-  @media (min-width: 640px) { .flip-box { min-width: 88px; padding: 18px 14px; } }
-  .flip-box::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: rgba(0,0,0,0.55); }
+  @media (min-width: 640px) {
+    .flip-box { min-width: 88px; padding: 18px 14px; }
+  }
+  .flip-box::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; top: 50%;
+    height: 1px;
+    background: rgba(0,0,0,0.55);
+  }
 
   /* ===== SECTION 2: AGE REVEAL ===== */
   #age-section {
-    position: relative; min-height: 100vh; background: #0d0b0a; color: #fff;
-    overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative;
+    min-height: 100vh;
+    background: #0d0b0a;
+    color: #fff;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
   }
   #age-bg {
-    position: absolute; inset: -20px; width: calc(100% + 40px); height: calc(100% + 40px);
-    object-fit: cover; object-position: center 20%; filter: blur(16px) brightness(0.42); transform: scale(1.06);
+    position: absolute;
+    inset: -20px;
+    width: calc(100% + 40px);
+    height: calc(100% + 40px);
+    object-fit: cover;
+    object-position: center 20%;
+    filter: blur(16px) brightness(0.42);
+    transform: scale(1.06);
   }
   .age-num {
-    font-size: clamp(6.5rem, 22vw, 15rem); font-weight: 900; line-height: 1; letter-spacing: -0.04em;
-    color: #fff; text-shadow: 0 0 40px rgba(240,180,90,0.35), 0 18px 40px rgba(0,0,0,0.55);
-    cursor: pointer; user-select: none; transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), text-shadow 0.4s ease;
+    font-size: clamp(6.5rem, 22vw, 15rem);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: #fff;
+    text-shadow: 0 0 40px rgba(240,180,90,0.35), 0 18px 40px rgba(0,0,0,0.55);
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.35s cubic-bezier(.34,1.56,.64,1), text-shadow 0.4s ease;
   }
   .age-num:hover { transform: scale(1.06); }
-  .age-num.burst { animation: goldenBurst 0.9s ease forwards; }
+  .age-num.burst {
+    animation: goldenBurst 0.9s ease forwards;
+  }
   @keyframes goldenBurst {
     0% { transform: scale(1); filter: brightness(1); }
     35% { transform: scale(1.18) rotate(-3deg); color: #ffd27d; text-shadow: 0 0 60px #ff9d00, 0 0 110px #ffd27d; }
@@ -97,60 +152,169 @@
     100% { transform: scale(1); color: #ffe6b3; text-shadow: 0 0 45px rgba(255,190,85,0.75); }
   }
   .float-balloon {
-    position: fixed; bottom: -120px; border-radius: 50% 50% 48% 48%; z-index: 80;
-    pointer-events: none; animation: riseUp 4.2s ease-in forwards;
+    position: fixed;
+    bottom: -120px;
+    border-radius: 50% 50% 48% 48%;
+    z-index: 80;
+    pointer-events: none;
+    animation: riseUp 4.2s ease-in forwards;
   }
-  .float-balloon::after { content: ""; position: absolute; bottom: -22px; left: 50%; width: 1px; height: 22px; background: rgba(255,255,255,0.65); }
-  @keyframes riseUp { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-125vh) rotate(14deg); opacity: 0.85; } }
+  .float-balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -22px; left: 50%;
+    width: 1px; height: 22px;
+    background: rgba(255,255,255,0.65);
+  }
+  @keyframes riseUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+    100% { transform: translateY(-125vh) rotate(14deg); opacity: 0.85; }
+  }
 
   /* ===== SECTION 3: CURVED PHOTO RIBBON ===== */
-  .ribbon-card { transition: filter 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease; filter: grayscale(100%) contrast(1.05); cursor: pointer; }
-  .ribbon-card:hover { filter: grayscale(0%) contrast(1.03); transform: scale(1.22) rotate(0deg) !important; z-index: 20; box-shadow: 0 14px 28px rgba(0,0,0,0.26); }
+  .ribbon-card {
+    transition: filter 0.35s ease, transform 0.35s ease, box-shadow 0.35s ease;
+    filter: grayscale(100%) contrast(1.05);
+    cursor: pointer;
+  }
+  .ribbon-card:hover {
+    filter: grayscale(0%) contrast(1.03);
+    transform: scale(1.22) rotate(0deg) !important;
+    z-index: 20;
+    box-shadow: 0 14px 28px rgba(0,0,0,0.26);
+  }
 
   /* ===== SECTION 4: POP ALL 4 BALLOONS ===== */
   #pop-section {
-    background: radial-gradient(circle at 12% 18%, rgba(255,192,216,0.45), transparent 36%),
-                radial-gradient(circle at 88% 82%, rgba(255,205,225,0.5), transparent 38%), #fff5f8;
-    position: relative; overflow: hidden;
+    background:
+      radial-gradient(circle at 12% 18%, rgba(255,192,216,0.45), transparent 36%),
+      radial-gradient(circle at 88% 82%, rgba(255,205,225,0.5), transparent 38%),
+      #fff5f8;
+    position: relative;
+    overflow: hidden;
   }
-  .bg-heart { position: absolute; color: rgba(232, 107, 153, 0.17); user-select: none; pointer-events: none; }
-  .pop-slot { position: relative; width: 112px; height: 150px; display: flex; align-items: center; justify-content: center; }
-  @media (min-width: 640px) { .pop-slot { width: 138px; height: 178px; } }
+  .bg-heart {
+    position: absolute;
+    color: rgba(232, 107, 153, 0.17);
+    user-select: none;
+    pointer-events: none;
+  }
+  .pop-slot {
+    position: relative;
+    width: 112px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  @media (min-width: 640px) {
+    .pop-slot { width: 138px; height: 178px; }
+  }
   .pop-word {
-    font-size: 2rem; color: #c93b6f; font-weight: 700; opacity: 0; transform: scale(0.5);
-    transition: all 0.45s cubic-bezier(.34,1.56,.64,1); text-shadow: 0 4px 14px rgba(232,107,153,0.25);
+    font-size: 2rem;
+    color: #c93b6f;
+    font-weight: 700;
+    opacity: 0;
+    transform: scale(0.5);
+    transition: all 0.45s cubic-bezier(.34,1.56,.64,1);
+    text-shadow: 0 4px 14px rgba(232,107,153,0.25);
   }
   @media (min-width: 640px) { .pop-word { font-size: 2.5rem; } }
-  .pop-slot.popped .pop-word { opacity: 1; transform: scale(1); }
-  .glossy-balloon {
-    position: absolute; inset: 6px; border-radius: 50% 50% 47% 47% / 44% 44% 56% 56%; cursor: pointer;
-    box-shadow: inset -12px -18px 28px rgba(0,0,0,0.16), inset 10px 12px 22px rgba(255,255,255,0.65), 0 14px 26px rgba(0,0,0,0.14);
-    animation: bobble 3.2s ease-in-out infinite; transition: transform 0.2s ease, opacity 0.2s ease;
-    display: flex; align-items: center; justify-content: center;
+  .pop-slot.popped .pop-word {
+    opacity: 1;
+    transform: scale(1);
   }
-  .glossy-balloon::before { content: ""; position: absolute; top: 16%; left: 22%; width: 24%; height: 18%; border-radius: 50%; background: rgba(255,255,255,0.58); transform: rotate(-28deg); }
-  .glossy-balloon::after { content: ""; position: absolute; bottom: -36px; left: 50%; width: 1.5px; height: 36px; background: rgba(150, 90, 110, 0.4); }
+  .glossy-balloon {
+    position: absolute;
+    inset: 6px;
+    border-radius: 50% 50% 47% 47% / 44% 44% 56% 56%;
+    cursor: pointer;
+    box-shadow: inset -12px -18px 28px rgba(0,0,0,0.16), inset 10px 12px 22px rgba(255,255,255,0.65), 0 14px 26px rgba(0,0,0,0.14);
+    animation: bobble 3.2s ease-in-out infinite;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .glossy-balloon::before {
+    content: "";
+    position: absolute;
+    top: 16%; left: 22%;
+    width: 24%; height: 18%;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.58);
+    transform: rotate(-28deg);
+  }
+  .glossy-balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -36px; left: 50%;
+    width: 1.5px; height: 36px;
+    background: rgba(150, 90, 110, 0.4);
+  }
   .glossy-balloon:hover { transform: scale(1.06); }
-  .pop-slot.popped .glossy-balloon { transform: scale(1.45); opacity: 0; pointer-events: none; }
-  @keyframes bobble { 0%, 100% { transform: translateY(0px) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(2deg); } }
+  .pop-slot.popped .glossy-balloon {
+    transform: scale(1.45);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes bobble {
+    0%, 100% { transform: translateY(0px) rotate(-2deg); }
+    50% { transform: translateY(-10px) rotate(2deg); }
+  }
 
   /* ===== SECTION 5: DRAGGABLE POLAROIDS & BUTTERFLY ===== */
   #polaroid-board {
-    position: relative; min-height: 560px;
-    background: radial-gradient(rgba(120,90,60,0.08) 1px, transparent 1px), linear-gradient(135deg, #f3ece0 0%, #e9dfd0 100%);
-    background-size: 18px 18px, 100% 100%; border-radius: 24px; overflow: hidden; touch-action: none;
+    position: relative;
+    min-height: 560px;
+    background:
+      radial-gradient(rgba(120,90,60,0.08) 1px, transparent 1px),
+      linear-gradient(135deg, #f3ece0 0%, #e9dfd0 100%);
+    background-size: 18px 18px, 100% 100%;
+    border-radius: 24px;
+    overflow: hidden;
+    touch-action: none;
   }
   .polaroid {
-    position: absolute; width: 146px; background: #fff; padding: 8px 8px 26px 8px; border-radius: 4px;
-    box-shadow: 0 12px 26px rgba(34,29,24,0.18); cursor: grab; user-select: none; touch-action: none; transition: box-shadow 0.2s ease;
+    position: absolute;
+    width: 146px;
+    background: #fff;
+    padding: 8px 8px 26px 8px;
+    border-radius: 4px;
+    box-shadow: 0 12px 26px rgba(34,29,24,0.18);
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    transition: box-shadow 0.2s ease;
   }
   @media (min-width: 768px) { .polaroid { width: 172px; } }
-  .polaroid:active { cursor: grabbing; box-shadow: 0 22px 40px rgba(34,29,24,0.3); }
-  .polaroid img { width: 100%; height: 148px; object-fit: cover; object-position: center 20%; pointer-events: none; border-radius: 2px; }
+  .polaroid:active {
+    cursor: grabbing;
+    box-shadow: 0 22px 40px rgba(34,29,24,0.3);
+  }
+  .polaroid img {
+    width: 100%;
+    height: 148px;
+    object-fit: cover;
+    object-position: center 20%;
+    pointer-events: none;
+    border-radius: 2px;
+  }
   @media (min-width: 768px) { .polaroid img { height: 176px; } }
-  .butterfly-btn { position: absolute; z-index: 45; cursor: pointer; animation: flutter 7s ease-in-out infinite; filter: drop-shadow(0 6px 12px rgba(217,130,43,0.45)); }
-  .butterfly-btn svg { animation: wingBeat 0.42s ease-in-out infinite alternate; }
-  @keyframes wingBeat { 0% { transform: scaleX(1); } 100% { transform: scaleX(0.45); } }
+  .butterfly-btn {
+    position: absolute;
+    z-index: 45;
+    cursor: pointer;
+    animation: flutter 7s ease-in-out infinite;
+    filter: drop-shadow(0 6px 12px rgba(217,130,43,0.45));
+  }
+  .butterfly-btn svg {
+    animation: wingBeat 0.42s ease-in-out infinite alternate;
+  }
+  @keyframes wingBeat {
+    0% { transform: scaleX(1); }
+    100% { transform: scaleX(0.45); }
+  }
   @keyframes flutter {
     0% { top: 20%; left: 18%; transform: rotate(8deg); }
     25% { top: 44%; left: 54%; transform: rotate(-10deg); }
@@ -160,32 +324,77 @@
   }
 
   /* ===== SECTION 6: 3D FLIP MAGAZINE ===== */
-  .mag-spread { background: #fff; border-radius: 12px; box-shadow: 0 24px 60px rgba(0,0,0,0.16), 0 0 0 1px rgba(0,0,0,0.06); overflow: hidden; transition: opacity 0.35s ease, transform 0.35s ease; }
-  .mag-spread.switching { opacity: 0; transform: rotateY(-12deg) scale(0.97); }
+  .mag-spread {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.16), 0 0 0 1px rgba(0,0,0,0.06);
+    overflow: hidden;
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .mag-spread.switching {
+    opacity: 0;
+    transform: rotateY(-12deg) scale(0.97);
+  }
 
   /* ===== SECTION 8: SCRATCH CANVAS ===== */
-  #scratch-wrap { position: relative; width: 100%; max-width: 780px; height: 360px; border-radius: 22px; overflow: hidden; box-shadow: 0 20px 48px rgba(0,0,0,0.14); touch-action: none; }
+  #scratch-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 780px;
+    height: 360px;
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 20px 48px rgba(0,0,0,0.14);
+    touch-action: none;
+  }
   @media (min-width: 640px) { #scratch-wrap { height: 420px; } }
-  #scratch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: crosshair; }
+  #scratch-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
 
   /* ===== SECTION 9: 3D HANGING LANYARD ID CARD ===== */
   .lanyard-scene { perspective: 1100px; }
-  .lanyard-swing { transform-origin: top center; animation: gentleSwing 4.5s ease-in-out infinite; }
-  @keyframes gentleSwing { 0%, 100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
-  .id-card-inner { position: relative; width: 260px; height: 370px; transform-style: preserve-3d; transition: transform 0.75s cubic-bezier(.34,1.35,.64,1); cursor: pointer; }
+  .lanyard-swing {
+    transform-origin: top center;
+    animation: gentleSwing 4.5s ease-in-out infinite;
+  }
+  @keyframes gentleSwing {
+    0%, 100% { transform: rotate(-2.5deg); }
+    50% { transform: rotate(2.5deg); }
+  }
+  .id-card-inner {
+    position: relative;
+    width: 260px;
+    height: 370px;
+    transform-style: preserve-3d;
+    transition: transform 0.75s cubic-bezier(.34,1.35,.64,1);
+    cursor: pointer;
+  }
   .id-card-inner.flipped { transform: rotateY(180deg); }
-  .id-face { position: absolute; inset: 0; border-radius: 20px; backface-visibility: hidden; box-shadow: 0 22px 44px rgba(34,29,24,0.18), 0 0 0 1px rgba(217,130,43,0.22); overflow: hidden; }
+  .id-face {
+    position: absolute;
+    inset: 0;
+    border-radius: 20px;
+    backface-visibility: hidden;
+    box-shadow: 0 22px 44px rgba(34,29,24,0.18), 0 0 0 1px rgba(217,130,43,0.22);
+    overflow: hidden;
+  }
   .id-back { transform: rotateY(180deg); }
 </style>
 </head>
 <body>
 
+<!-- ===== FLOATING MUSIC PILL ===== -->
 <button id="music-toggle" class="fixed bottom-4 right-4 z-50 flex items-center gap-2 rounded-full bg-neutral-900/90 text-amber-100 px-4 py-2.5 text-xs font-medium shadow-xl backdrop-blur border border-amber-300/25 hover:scale-105 transition">
   <span id="music-icon">♪</span>
   <span id="music-label">Play Music</span>
 </button>
 
-<!-- SECTION 1: RED CURTAIN COUNTDOWN -->
+<!-- ===== SECTION 1: RED CURTAIN COUNTDOWN ===== -->
 <div id="curtain-screen">
   <div class="curtain-panel left"></div>
   <div class="curtain-panel right"></div>
@@ -194,48 +403,81 @@
     <p class="uppercase tracking-[0.28em] text-xs text-amber-200/85 mb-3">25 December · Special Edition</p>
     <h1 class="font-serif-ed text-4xl sm:text-6xl font-bold tracking-tight mb-3 drop-shadow">Kinjal's Birthday</h1>
     <p class="text-sm sm:text-base text-amber-100/85 mb-8 max-w-md mx-auto">May your day be as radiant, joyful, and unforgettable as you are.</p>
+
     <div class="flex items-center justify-center gap-2.5 sm:gap-4 mb-8">
-      <div><div class="flip-box font-mono text-2xl sm:text-4xl font-bold text-white" id="cd-days">00</div><div class="text-[10px] tracking-widest uppercase text-amber-200/80 mt-2">Days</div></div>
+      <div>
+        <div class="flip-box font-mono text-2xl sm:text-4xl font-bold text-white" id="cd-days">00</div>
+        <div class="text-[10px] tracking-widest uppercase text-amber-200/80 mt-2">Days</div>
+      </div>
       <div class="text-2xl text-amber-200/60 font-bold pb-5">:</div>
-      <div><div class="flip-box font-mono text-2xl sm:text-4xl font-bold text-white" id="cd-hrs">00</div><div class="text-[10px] tracking-widest uppercase text-amber-200/80 mt-2">Hours</div></div>
+      <div>
+        <div class="flip-box font-mono text-2xl sm:text-4xl font-bold text-white" id="cd-hrs">00</div>
+        <div class="text-[10px] tracking-widest uppercase text-amber-200/80 mt-2">Hours</div>
+      </div>
       <div class="text-2xl text-amber-200/60 font-bold pb-5">:</div>
-      <div><div class="flip-box font-mono text-2xl sm:text-4xl font-bold text-white" id="cd-mins">00</div><div class="text-[10px] tracking-widest uppercase text-amber-200/80 mt-2">Mins</div></div>
+      <div>
+        <div class="flip-box font-mono text-2xl sm:text-4xl font-bold text-white" id="cd-mins">00</div>
+        <div class="text-[10px] tracking-widest uppercase text-amber-200/80 mt-2">Mins</div>
+      </div>
       <div class="text-2xl text-amber-200/60 font-bold pb-5">:</div>
-      <div><div class="flip-box font-mono text-2xl sm:text-4xl font-bold text-white" id="cd-secs">00</div><div class="text-[10px] tracking-widest uppercase text-amber-200/80 mt-2">Secs</div></div>
+      <div>
+        <div class="flip-box font-mono text-2xl sm:text-4xl font-bold text-white" id="cd-secs">00</div>
+        <div class="text-[10px] tracking-widest uppercase text-amber-200/80 mt-2">Secs</div>
+      </div>
     </div>
-    <div class="inline-block rounded-full bg-amber-400/20 border border-amber-300/40 px-4 py-1 text-xs tracking-wider uppercase text-amber-100 mb-6">It's Your Birthday Today!</div>
-    <div><button id="open-curtain-btn" class="rounded-full bg-gradient-to-r from-amber-300 via-amber-200 to-amber-400 text-neutral-950 font-semibold px-8 py-3.5 text-sm shadow-2xl hover:scale-105 transition">Open the Curtain</button></div>
+
+    <div class="inline-block rounded-full bg-amber-400/20 border border-amber-300/40 px-4 py-1 text-xs tracking-wider uppercase text-amber-100 mb-6">
+      It's Your Birthday Today!
+    </div>
+    <div>
+      <button id="open-curtain-btn" class="rounded-full bg-gradient-to-r from-amber-300 via-amber-200 to-amber-400 text-neutral-950 font-semibold px-8 py-3.5 text-sm shadow-2xl hover:scale-105 transition">
+        Open the Curtain
+      </button>
+    </div>
   </div>
 </div>
 
-<!-- SECTION 2: AGE 13 -> 14 GOLDEN BURST -->
+<!-- ===== SECTION 2: AGE 13 -> 13 GOLDEN BURST ===== -->
 <section id="age-section" class="px-6 py-20">
   <img id="age-bg" src="photos/kinjal_saree_closeup.jpg" alt="Kinjal backdrop">
   <div class="relative z-10 text-center flex flex-col items-center">
     <p class="uppercase tracking-[0.26em] text-xs text-amber-200/90 mb-5">Tap the number to celebrate</p>
     <div id="age-trigger" class="age-num" title="Tap for magic!">13</div>
     <p id="age-status" class="mt-4 text-sm sm:text-base text-amber-100/90 min-h-[1.5rem]">Tap 13 to welcome Chapter 14 ✨</p>
-    <a href="#ribbon-section" id="age-next-btn" class="mt-8 inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 backdrop-blur px-6 py-2.5 text-sm text-white hover:bg-white/25 transition">Scroll Down ↓</a>
+
+    <a href="#ribbon-section" id="age-next-btn" class="mt-8 inline-flex items-center gap-2 rounded-full bg-white/15 border border-white/25 backdrop-blur px-6 py-2.5 text-sm text-white hover:bg-white/25 transition">
+      Scroll Down ↓
+    </a>
+
     <div class="mt-10 flex items-center gap-3 rounded-2xl bg-neutral-950/75 border border-white/15 backdrop-blur px-4 py-2.5 shadow-2xl">
       <img src="photos/kinjal_bw_aesthetic.jpg" alt="Album art" class="w-10 h-10 rounded-lg object-cover">
-      <div class="text-left pr-3"><div class="text-xs font-semibold text-white">Kinjal's Birthday Song</div><div class="text-[11px] text-amber-200/75">Music Box Edition</div></div>
+      <div class="text-left pr-3">
+        <div class="text-xs font-semibold text-white">Kinjal's Birthday Song</div>
+        <div class="text-[11px] text-amber-200/75">Music Box Edition</div>
+      </div>
       <button id="mini-play-btn" class="w-8 h-8 rounded-full bg-amber-300 text-neutral-950 font-bold text-xs flex items-center justify-center hover:scale-105 transition">▶</button>
     </div>
   </div>
 </section>
 
-<!-- SECTION 3: CURVED PHOTO RIBBON HERO -->
+<!-- ===== SECTION 3: CURVED PHOTO RIBBON HERO ===== -->
 <section id="ribbon-section" class="relative py-20 px-6 max-w-6xl mx-auto">
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
     <div class="lg:col-span-5">
       <span class="inline-block rounded-full bg-amber-100 text-amber-800 px-3.5 py-1 text-xs font-medium tracking-wide mb-4">25 December · Chapter 14</span>
-      <h2 class="font-serif-ed text-5xl sm:text-6xl font-bold leading-tight text-neutral-900">Happy<br>Birthday<br><span class="text-amber-600">Kinjal</span></h2>
-      <p class="mt-5 text-neutral-600 leading-relaxed text-sm sm:text-base max-w-md">Wishing you a day full of laughter, warmth, and the kind of memories you'll smile about for years. Hover or tap any photo on the ribbon to bring it to full color.</p>
+      <h2 class="font-serif-ed text-5xl sm:text-6xl font-bold leading-tight text-neutral-900">
+        Happy<br>Birthday<br>
+        <span class="text-amber-600">Kinjal</span>
+      </h2>
+      <p class="mt-5 text-neutral-600 leading-relaxed text-sm sm:text-base max-w-md">
+        Wishing you a day full of laughter, warmth, and the kind of memories you'll smile about for years. Hover or tap any photo on the ribbon to bring it to full color.
+      </p>
       <div class="mt-7 flex flex-wrap gap-3">
         <a href="#pop-section" class="rounded-full bg-neutral-900 text-amber-50 px-5 py-2.5 text-sm font-medium hover:bg-neutral-800 transition">Pop the Balloons ↓</a>
         <a href="#magazine-section" class="rounded-full border border-neutral-300 text-neutral-800 px-5 py-2.5 text-sm font-medium hover:bg-neutral-100 transition">Read Magazine</a>
       </div>
     </div>
+
     <div class="lg:col-span-7 relative min-h-[340px] sm:min-h-[400px] flex items-center justify-center">
       <svg viewBox="0 0 600 380" class="w-full h-auto opacity-30 pointer-events-none absolute inset-0">
         <path d="M-20,300 C120,320 220,80 340,110 C460,140 430,290 290,260 C170,235 280,60 620,160" fill="none" stroke="#d9822b" stroke-width="2" stroke-dasharray="6 6"/>
@@ -245,39 +487,61 @@
   </div>
 </section>
 
-<!-- SECTION 4: POP ALL 4 BALLOONS -->
+<!-- ===== SECTION 4: POP ALL 4 BALLOONS ===== -->
 <section id="pop-section" class="py-20 px-6">
   <span class="bg-heart text-4xl" style="top:10%; left:6%;">♥</span>
   <span class="bg-heart text-3xl" style="top:22%; right:10%;">♥</span>
   <span class="bg-heart text-5xl" style="bottom:14%; left:14%;">♥</span>
   <span class="bg-heart text-3xl" style="bottom:20%; right:8%;">♥</span>
   <span class="bg-heart text-2xl" style="top:55%; left:46%;">♥</span>
+
   <div class="max-w-4xl mx-auto relative z-10 text-center">
     <div class="flex justify-center sm:justify-end mb-4">
-      <div id="pop-counter" class="inline-flex items-center gap-2 rounded-full bg-white shadow-md border border-pink-200 px-4 py-1.5 text-xs font-bold tracking-wider text-pink-600">0/4 POPPED</div>
+      <div id="pop-counter" class="inline-flex items-center gap-2 rounded-full bg-white shadow-md border border-pink-200 px-4 py-1.5 text-xs font-bold tracking-wider text-pink-600">
+        0/4 POPPED
+      </div>
     </div>
+
     <h2 class="text-3xl sm:text-5xl font-extrabold text-pink-600 tracking-tight mb-3">Pop all 4 balloons</h2>
     <p class="text-pink-900/70 text-sm sm:text-base mb-12">Tap each balloon to uncover a secret message</p>
+
     <div class="flex flex-wrap items-center justify-center gap-4 sm:gap-8 mb-10" id="balloon-row">
-      <div class="pop-slot" data-idx="0"><span class="pop-word font-script">You</span><div class="glossy-balloon" style="background: radial-gradient(circle at 35% 30%, #ffd1e3, #ff7aa8 70%, #e0477e); animation-delay:0s;"></div></div>
-      <div class="pop-slot" data-idx="1"><span class="pop-word font-script">are</span><div class="glossy-balloon" style="background: radial-gradient(circle at 35% 30%, #e7dcff, #b18cff 70%, #7d54d9); animation-delay:0.5s;"></div></div>
-      <div class="pop-slot" data-idx="2"><span class="pop-word font-script">so</span><div class="glossy-balloon" style="background: radial-gradient(circle at 35% 30%, #d4f6ff, #6fd3f5 70%, #2ea1cf); animation-delay:1s;"></div></div>
-      <div class="pop-slot" data-idx="3"><span class="pop-word font-script">special</span><div class="glossy-balloon" style="background: radial-gradient(circle at 35% 30%, #fff0c2, #ffbe5c 70%, #e08e26); animation-delay:1.5s;"></div></div>
+      <div class="pop-slot" data-idx="0">
+        <span class="pop-word font-script">You</span>
+        <div class="glossy-balloon" style="background: radial-gradient(circle at 35% 30%, #ffd1e3, #ff7aa8 70%, #e0477e); animation-delay:0s;"></div>
+      </div>
+      <div class="pop-slot" data-idx="1">
+        <span class="pop-word font-script">are</span>
+        <div class="glossy-balloon" style="background: radial-gradient(circle at 35% 30%, #e7dcff, #b18cff 70%, #7d54d9); animation-delay:0.5s;"></div>
+      </div>
+      <div class="pop-slot" data-idx="2">
+        <span class="pop-word font-script">so</span>
+        <div class="glossy-balloon" style="background: radial-gradient(circle at 35% 30%, #d4f6ff, #6fd3f5 70%, #2ea1cf); animation-delay:1s;"></div>
+      </div>
+      <div class="pop-slot" data-idx="3">
+        <span class="pop-word font-script">special</span>
+        <div class="glossy-balloon" style="background: radial-gradient(circle at 35% 30%, #fff0c2, #ffbe5c 70%, #e08e26); animation-delay:1.5s;"></div>
+      </div>
     </div>
+
     <div id="pop-done-msg" class="hidden max-w-md mx-auto rounded-2xl bg-white/90 border border-pink-200 shadow-lg px-6 py-4 mb-5">
       <p class="font-script text-2xl sm:text-3xl text-pink-600">You are so special, Kinjal! ♥</p>
     </div>
-    <button id="pop-reset-btn" class="rounded-full bg-white border border-pink-200 text-pink-700 px-5 py-2 text-xs font-semibold hover:bg-pink-50 transition shadow-sm">Reset Balloons</button>
+
+    <button id="pop-reset-btn" class="rounded-full bg-white border border-pink-200 text-pink-700 px-5 py-2 text-xs font-semibold hover:bg-pink-50 transition shadow-sm">
+      Reset Balloons
+    </button>
   </div>
 </section>
 
-<!-- SECTION 5: DRAGGABLE POLAROID WALL & BUTTERFLY -->
+<!-- ===== SECTION 5: DRAGGABLE POLAROID WALL & BUTTERFLY ===== -->
 <section id="polaroid-section" class="py-20 px-6 max-w-6xl mx-auto">
   <div class="text-center mb-10">
-    <p class="uppercase tracking-[0.22em] text-xs text-amber-700 font-semibold mb-2">Drag &amp; Arrange</p>
+    <p class="uppercase tracking-[0.22em] text-xs text-amber-700 font-semibold mb-2">Drag & Arrange</p>
     <h2 class="font-serif-ed text-3xl sm:text-5xl font-bold text-neutral-900">Moments of Kinjal</h2>
     <p class="text-sm text-neutral-600 mt-2">Drag the Polaroids around — and catch the fluttering <strong>butterfly</strong> for a secret note!</p>
   </div>
+
   <div id="polaroid-board" class="shadow-inner border border-amber-900/10">
     <button id="butterfly-trigger" class="butterfly-btn" aria-label="Open secret butterfly note" title="Catch me for a secret note!">
       <svg width="54" height="44" viewBox="0 0 64 52" fill="none">
@@ -288,17 +552,22 @@
         <ellipse cx="32" cy="27" rx="2.5" ry="12" fill="#4a2c0a"/>
       </svg>
     </button>
+    <!-- Polaroids injected by JS -->
   </div>
 </section>
 
-<!-- SECTION 6: 3D FLIP MAGAZINE -->
+<!-- ===== SECTION 6: 3D FLIP MAGAZINE ===== -->
 <section id="magazine-section" class="py-20 px-6 bg-[#f2ebe0]">
   <div class="max-w-5xl mx-auto">
     <div class="text-center mb-10">
       <p class="uppercase tracking-[0.22em] text-xs text-amber-800 font-semibold mb-2">Birthday Special Edition</p>
       <h2 class="font-serif-ed text-3xl sm:text-5xl font-bold text-neutral-900">The Kinjal Magazine</h2>
     </div>
-    <div id="mag-container" class="mag-spread min-h-[420px] sm:min-h-[460px] mb-6"></div>
+
+    <div id="mag-container" class="mag-spread min-h-[420px] sm:min-h-[460px] mb-6">
+      <!-- Populated by JS -->
+    </div>
+
     <div class="flex flex-wrap items-center justify-center gap-3">
       <button id="mag-prev" class="rounded-full bg-white border border-neutral-300 px-5 py-2 text-xs font-bold tracking-wider text-neutral-800 hover:bg-neutral-100 transition shadow-sm">← PREV</button>
       <div id="mag-indicator" class="px-4 py-2 rounded-full bg-neutral-900 text-amber-100 text-xs font-mono font-bold">1 / 5</div>
@@ -308,55 +577,68 @@
   </div>
 </section>
 
-<!-- SECTION 7: PHOTO CAROUSEL & GRID -->
+<!-- ===== SECTION 7: PHOTO CAROUSEL & GRID ===== -->
 <section id="gallery-section" class="py-20 px-6 bg-neutral-950 text-amber-50">
   <div class="max-w-6xl mx-auto">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
-      <div><p class="uppercase tracking-[0.22em] text-xs text-amber-300/80 mb-2">Photo Gallery</p><h2 class="font-serif-ed text-3xl sm:text-5xl font-bold">Every Frame Shines</h2></div>
+      <div>
+        <p class="uppercase tracking-[0.22em] text-xs text-amber-300/80 mb-2">Photo Gallery</p>
+        <h2 class="font-serif-ed text-3xl sm:text-5xl font-bold">Every Frame Shines</h2>
+      </div>
       <div class="inline-flex rounded-full bg-white/10 p-1 border border-white/15 self-start">
         <button id="view-slider-btn" class="rounded-full px-4 py-1.5 text-xs font-semibold bg-amber-300 text-neutral-950 transition">Slider</button>
         <button id="view-grid-btn" class="rounded-full px-4 py-1.5 text-xs font-semibold text-amber-100 hover:text-white transition">Grid</button>
       </div>
     </div>
+
     <div id="gallery-slider-view" class="relative">
-      <div class="overflow-hidden rounded-2xl border border-white/10 bg-neutral-900"><div id="slider-track" class="flex transition-transform duration-500 ease-out"></div></div>
+      <div class="overflow-hidden rounded-2xl border border-white/10 bg-neutral-900">
+        <div id="slider-track" class="flex transition-transform duration-500 ease-out"></div>
+      </div>
       <button id="slider-prev" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 text-white border border-white/20 hover:bg-black/85 transition flex items-center justify-center">‹</button>
       <button id="slider-next" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 text-white border border-white/20 hover:bg-black/85 transition flex items-center justify-center">›</button>
     </div>
+
     <div id="gallery-grid-view" class="hidden grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3.5"></div>
   </div>
 </section>
 
-<!-- SECTION 8: SCRATCH / HOVER REVEAL BANNER -->
+<!-- ===== SECTION 8: SCRATCH / HOVER REVEAL BANNER ===== -->
 <section id="scratch-section" class="py-20 px-6 max-w-5xl mx-auto text-center">
   <p class="uppercase tracking-[0.22em] text-xs text-amber-700 font-semibold mb-2">Interactive Reveal</p>
   <h2 class="font-serif-ed text-3xl sm:text-5xl font-bold text-neutral-900 mb-3">Scratch to Reveal</h2>
   <p class="text-sm text-neutral-600 mb-8">Move your mouse or slide your finger over the card to uncover the hidden birthday collage!</p>
+
   <div class="flex justify-center">
     <div id="scratch-wrap">
       <img src="photos/kinjal_collage_purple.jpg" alt="Hidden Birthday Collage" class="w-full h-full object-cover">
       <canvas id="scratch-canvas"></canvas>
     </div>
   </div>
+
   <div class="mt-6 flex justify-center gap-3">
     <button id="scratch-reveal-all" class="rounded-full bg-neutral-900 text-amber-50 px-5 py-2 text-xs font-semibold hover:bg-neutral-800 transition">Reveal All</button>
     <button id="scratch-reset" class="rounded-full border border-neutral-300 text-neutral-800 px-5 py-2 text-xs font-semibold hover:bg-neutral-100 transition">Reset Card</button>
   </div>
 </section>
 
-<!-- SECTION 9: 3D HANGING ID CARD -->
+<!-- ===== SECTION 9: 3D HANGING ID CARD ===== -->
 <section id="lanyard-section" class="py-20 px-6 bg-[#f2ebe0] text-center">
   <p class="uppercase tracking-[0.22em] text-xs text-amber-800 font-semibold mb-2">VIP Birthday Pass</p>
   <h2 class="font-serif-ed text-3xl sm:text-5xl font-bold text-neutral-900 mb-3">Kinjal's Special Pass</h2>
   <p class="text-sm text-neutral-600 mb-8">Click or tap the hanging ID card to flip it!</p>
+
   <div class="lanyard-scene flex flex-col items-center">
     <div class="lanyard-swing flex flex-col items-center">
+      <!-- Lanyard strap -->
       <div class="flex gap-14 -mb-1">
         <div class="w-3.5 h-20 bg-neutral-900 rotate-12 rounded-sm shadow"></div>
         <div class="w-3.5 h-20 bg-neutral-900 -rotate-12 rounded-sm shadow"></div>
       </div>
       <div class="w-10 h-5 rounded-md bg-neutral-700 border border-neutral-500 shadow z-10 -mb-2"></div>
+
       <div id="id-card" class="id-card-inner" role="button" tabindex="0" aria-label="Flip birthday pass">
+        <!-- Front -->
         <div class="id-face bg-[#fffaf2] flex flex-col items-center justify-between p-6 border border-amber-200">
           <div class="w-10 h-2.5 rounded-full bg-neutral-200 border border-neutral-300"></div>
           <svg viewBox="0 0 180 180" class="w-36 h-36 opacity-80">
@@ -373,6 +655,8 @@
           </div>
           <span class="text-[10px] uppercase tracking-widest text-amber-700 font-semibold">Tap to Flip ↻</span>
         </div>
+
+        <!-- Back -->
         <div class="id-face id-back bg-neutral-900 flex flex-col">
           <div class="relative w-full h-72 overflow-hidden">
             <img src="photos/kinjal_bw_aesthetic.jpg" alt="Kinjal rare aesthetic pass photo" class="w-full h-full object-cover object-center contrast-105">
@@ -389,30 +673,55 @@
   </div>
 </section>
 
-<!-- SECTION 10: PHONE CHAT MOCKUP FINALE -->
+<!-- ===== SECTION 10: PHONE CHAT MOCKUP FINALE ===== -->
 <section id="chat-section" class="py-20 px-6 bg-gradient-to-br from-[#2a1f24] via-[#1b1b26] to-[#1f2933] text-white">
   <div class="max-w-4xl mx-auto flex flex-col items-center">
     <p class="uppercase tracking-[0.24em] text-xs text-amber-200/80 mb-2">Final Note</p>
     <h2 class="font-serif-ed text-3xl sm:text-5xl font-bold mb-10 text-center">One Last Message</h2>
+
     <div class="w-[300px] sm:w-[330px] rounded-[42px] bg-neutral-950 p-3 shadow-2xl border border-white/15">
       <div class="rounded-[34px] bg-[#0f0f12] overflow-hidden flex flex-col h-[520px]">
-        <div class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] text-neutral-300"><span class="font-semibold">12:00</span><div class="w-20 h-4 bg-black rounded-full"></div><span>100%</span></div>
+        <!-- Status bar -->
+        <div class="px-6 pt-3 pb-2 flex items-center justify-between text-[11px] text-neutral-300">
+          <span class="font-semibold">12:00</span>
+          <div class="w-20 h-4 bg-black rounded-full"></div>
+          <span>100%</span>
+        </div>
+        <!-- Header -->
         <div class="px-4 py-2.5 border-b border-white/10 flex items-center gap-3">
           <img src="photos/kinjal_portrait_warm.jpg" alt="Kinjal avatar" class="w-9 h-9 rounded-full object-cover border border-amber-300/40">
-          <div><div class="text-sm font-semibold leading-tight">Kinjal ♥</div><div class="text-[10px] text-emerald-400">Online · Birthday Girl</div></div>
+          <div>
+            <div class="text-sm font-semibold leading-tight">Kinjal ♥</div>
+            <div class="text-[10px] text-emerald-400">Online · Birthday Girl</div>
+          </div>
         </div>
+        <!-- Messages -->
         <div id="chat-messages" class="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
           <div class="text-center text-[10px] text-neutral-500 my-1">25 December</div>
-          <div class="flex justify-end"><div class="max-w-[82%] rounded-2xl rounded-tr-sm bg-amber-300 text-neutral-950 px-3.5 py-2.5 font-medium shadow">Happiest Birthday Kinjal! ✨</div></div>
-          <div class="flex justify-end"><div class="max-w-[82%] rounded-2xl rounded-tr-sm bg-amber-300 text-neutral-950 px-3.5 py-2.5 shadow leading-relaxed">May your 14th year bring endless smiles, laughter, and everything your heart wishes for. Keep shining always!</div></div>
-          <div class="flex justify-start"><div class="max-w-[78%] rounded-2xl rounded-tl-sm bg-neutral-800 text-neutral-100 px-3.5 py-2.5 shadow">Thank you so much! This made my day ♥</div></div>
+          <div class="flex justify-end">
+            <div class="max-w-[82%] rounded-2xl rounded-tr-sm bg-amber-300 text-neutral-950 px-3.5 py-2.5 font-medium shadow">
+              Happiest Birthday Kinjal! ✨
+            </div>
+          </div>
+          <div class="flex justify-end">
+            <div class="max-w-[82%] rounded-2xl rounded-tr-sm bg-amber-300 text-neutral-950 px-3.5 py-2.5 shadow leading-relaxed">
+              May your 14th year bring endless smiles, laughter, and everything your heart wishes for. Keep shining always!
+            </div>
+          </div>
+          <div class="flex justify-start">
+            <div class="max-w-[78%] rounded-2xl rounded-tl-sm bg-neutral-800 text-neutral-100 px-3.5 py-2.5 shadow">
+              Thank you so much! This made my day ♥
+            </div>
+          </div>
         </div>
+        <!-- Input -->
         <form id="chat-form" class="p-3 border-t border-white/10 flex items-center gap-2 bg-neutral-950/60">
           <input id="chat-input" type="text" placeholder="Type a birthday wish..." class="flex-1 rounded-full bg-neutral-800 border border-white/10 px-3.5 py-2 text-xs text-white placeholder-neutral-400 focus:outline-none focus:border-amber-300">
           <button type="submit" class="w-8 h-8 rounded-full bg-amber-300 text-neutral-950 font-bold text-sm flex items-center justify-center hover:scale-105 transition">↑</button>
         </form>
       </div>
     </div>
+
     <p class="mt-10 text-xs text-amber-100/60 text-center">Made especially for Kinjal's Birthday · 25 December</p>
     <div class="mt-4 inline-flex items-center justify-center rounded-full border border-amber-300/30 bg-white/[0.04] backdrop-blur-sm px-4 sm:px-6 py-2 shadow-lg max-w-full overflow-hidden">
       <span class="whitespace-nowrap text-[9px] sm:text-[11px] font-semibold tracking-[0.18em] sm:tracking-[0.24em] uppercase text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-rose-200 to-amber-300">✦ DESIGNED AND DEVELOPED BY KRISH RAJ ✦</span>
@@ -420,23 +729,26 @@
   </div>
 </section>
 
-<!-- BUTTERFLY SECRET NOTE MODAL -->
+<!-- ===== BUTTERFLY SECRET NOTE MODAL ===== -->
 <div id="note-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
   <div class="relative max-w-md w-full rounded-3xl bg-[#191512] text-amber-50 border border-amber-300/30 p-7 shadow-2xl text-center">
     <button id="note-close" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 text-amber-100 hover:bg-white/20 transition text-sm">✕</button>
     <p class="uppercase tracking-[0.22em] text-[10px] text-amber-300 mb-2">Secret Note</p>
     <h3 class="font-script text-3xl text-amber-200 mb-4">To Kinjal</h3>
-    <p class="text-sm sm:text-base leading-relaxed text-amber-50/90">Looks like you're really good at catching butterflies... no wonder you make every moment feel effortlessly magical. Wishing you the happiest 25 December and the sweetest year ahead! ♥</p>
+    <p class="text-sm sm:text-base leading-relaxed text-amber-50/90">
+      Looks like you're really good at catching butterflies... no wonder you make every moment feel effortlessly magical. Wishing you the happiest 25 December and the sweetest year ahead! ♥
+    </p>
   </div>
 </div>
 
-<!-- LIGHTBOX MODAL -->
+<!-- ===== LIGHTBOX MODAL ===== -->
 <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/88 backdrop-blur-sm p-4">
   <button id="lightbox-close" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 text-white hover:bg-white/25 transition text-lg">✕</button>
   <img id="lightbox-img" src="" alt="Full preview" class="max-h-[86vh] max-w-[92vw] rounded-xl shadow-2xl object-contain">
 </div>
 
 <script>
+// ===== PHOTO INVENTORY =====
 const PHOTOS = {
   purple: "photos/kinjal_collage_purple.jpg",
   closeup: "photos/kinjal_saree_closeup.jpg",
@@ -472,122 +784,560 @@ const ALL_PHOTO_LIST = [
   { src: PHOTOS.bdayCollage, caption: "Kinjal Special" }
 ];
 
-let audioCtx = null, musicPlaying = false, musicTimer = null, noteIndex = 0;
+// ===== SOFT WEB AUDIO SYNTH (MUSIC BOX + POP SFX) =====
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimer = null;
 const MELODY = [
-  [261.63,0.35],[261.63,0.2],[293.66,0.5],[261.63,0.5],[349.23,0.5],[329.63,0.9],
-  [261.63,0.35],[261.63,0.2],[293.66,0.5],[261.63,0.5],[392.00,0.5],[349.23,0.9],
-  [261.63,0.35],[261.63,0.2],[523.25,0.5],[440.00,0.5],[349.23,0.5],[329.63,0.5],[293.66,0.85],
-  [466.16,0.35],[466.16,0.2],[440.00,0.5],[349.23,0.5],[392.00,0.5],[349.23,1.0]
+  [261.63, 0.35], [261.63, 0.2], [293.66, 0.5], [261.63, 0.5], [349.23, 0.5], [329.63, 0.9],
+  [261.63, 0.35], [261.63, 0.2], [293.66, 0.5], [261.63, 0.5], [392.00, 0.5], [349.23, 0.9],
+  [261.63, 0.35], [261.63, 0.2], [523.25, 0.5], [440.00, 0.5], [349.23, 0.5], [329.63, 0.5], [293.66, 0.85],
+  [466.16, 0.35], [466.16, 0.2], [440.00, 0.5], [349.23, 0.5], [392.00, 0.5], [349.23, 1.0]
 ];
-function ensureAudio(){ if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); if(audioCtx.state==="suspended") audioCtx.resume(); }
-function playNote(f,d){ ensureAudio(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type="triangle"; o.frequency.setValueAtTime(f,audioCtx.currentTime); g.gain.setValueAtTime(0.001,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.08,audioCtx.currentTime+0.03); g.gain.exponentialRampToValueAtTime(0.0008,audioCtx.currentTime+d); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+d+0.04); }
-function playPopSfx(){ try{ ensureAudio(); const o=audioCtx.createOscillator(), g=audioCtx.createGain(); o.type="sine"; o.frequency.setValueAtTime(520,audioCtx.currentTime); o.frequency.exponentialRampToValueAtTime(110,audioCtx.currentTime+0.09); g.gain.setValueAtTime(0.22,audioCtx.currentTime); g.gain.exponentialRampToValueAtTime(0.001,audioCtx.currentTime+0.1); o.connect(g); g.connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime+0.11); }catch(e){} }
-function updateMusicUI(){ document.getElementById("music-label").textContent=musicPlaying?"Pause Music":"Play Music"; document.getElementById("music-icon").textContent=musicPlaying?"♫":"♪"; document.getElementById("mini-play-btn").textContent=musicPlaying?"❚❚":"▶"; }
-function stepMelody(){ if(!musicPlaying)return; const [f,d]=MELODY[noteIndex]; playNote(f,d); noteIndex=(noteIndex+1)%MELODY.length; musicTimer=setTimeout(stepMelody,d*1000+80); }
-function toggleMusic(forcePlay){ if(forcePlay===true&&musicPlaying)return; musicPlaying=forcePlay===true?true:!musicPlaying; if(musicPlaying){ensureAudio(); clearTimeout(musicTimer); stepMelody();}else{clearTimeout(musicTimer);} updateMusicUI(); }
-document.getElementById("music-toggle").addEventListener("click",()=>toggleMusic());
-document.getElementById("mini-play-btn").addEventListener("click",()=>toggleMusic());
+let noteIndex = 0;
 
-function fireConfetti(count=70){ if(typeof confetti==="function") confetti({particleCount:count,spread:78,origin:{y:0.62}}); }
-document.getElementById("open-curtain-btn").addEventListener("click",()=>{ const s=document.getElementById("curtain-screen"); s.classList.add("open"); toggleMusic(true); fireConfetti(90); setTimeout(()=>s.classList.add("gone"),1350); });
-setInterval(()=>{ document.getElementById("cd-secs").textContent=String(new Date().getSeconds()).padStart(2,"0"); },1000);
+function ensureAudio() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === "suspended") audioCtx.resume();
+}
 
-const BALLOON_COLORS=["#ff6fa1","#ffb347","#7c6cf0","#49c6e5","#ffd166","#ff758f"];
-let ageTurned=false;
-document.getElementById("age-trigger").addEventListener("click",function(){
-  this.classList.remove("burst"); void this.offsetWidth; this.classList.add("burst");
-  if(!ageTurned){ setTimeout(()=>{this.textContent="14";},260); ageTurned=true; }
-  document.getElementById("age-status").textContent="Happy 14th Birthday, Kinjal! ✨";
-  fireConfetti(120); playPopSfx();
-  for(let i=0;i<12;i++){ const b=document.createElement("div"); b.className="float-balloon"; const sz=44+Math.random()*28; b.style.width=sz+"px"; b.style.height=(sz*1.2)+"px"; b.style.left=(6+Math.random()*88)+"vw"; b.style.background=`radial-gradient(circle at 32% 30%,#fff8,${BALLOON_COLORS[i%BALLOON_COLORS.length]} 70%)`; b.style.animationDuration=(3.4+Math.random()*1.8)+"s"; document.body.appendChild(b); setTimeout(()=>b.remove(),5500); }
+function playNote(freq, dur) {
+  ensureAudio();
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+  gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.03);
+  gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + dur);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start();
+  osc.stop(audioCtx.currentTime + dur + 0.04);
+}
+
+function playPopSfx() {
+  try {
+    ensureAudio();
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = "sine";
+    osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(110, audioCtx.currentTime + 0.09);
+    gain.gain.setValueAtTime(0.22, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.1);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.11);
+  } catch (e) {}
+}
+
+function updateMusicUI() {
+  const lbl = document.getElementById("music-label");
+  const icon = document.getElementById("music-icon");
+  const mini = document.getElementById("mini-play-btn");
+  if (lbl) lbl.textContent = musicPlaying ? "Pause Music" : "Play Music";
+  if (icon) icon.textContent = musicPlaying ? "♫" : "♪";
+  if (mini) mini.textContent = musicPlaying ? "❚❚" : "▶";
+}
+
+function stepMelody() {
+  if (!musicPlaying) return;
+  const [freq, dur] = MELODY[noteIndex];
+  playNote(freq, dur);
+  noteIndex = (noteIndex + 1) % MELODY.length;
+  musicTimer = setTimeout(stepMelody, dur * 1000 + 80);
+}
+
+function toggleMusic(forcePlay) {
+  if (forcePlay === true && musicPlaying) return;
+  musicPlaying = forcePlay === true ? true : !musicPlaying;
+  if (musicPlaying) {
+    ensureAudio();
+    clearTimeout(musicTimer);
+    stepMelody();
+  } else {
+    clearTimeout(musicTimer);
+  }
+  updateMusicUI();
+}
+
+document.getElementById("music-toggle").addEventListener("click", () => toggleMusic());
+document.getElementById("mini-play-btn").addEventListener("click", () => toggleMusic());
+
+// ===== SECTION 1: CURTAIN COUNTDOWN =====
+function fireConfetti(count = 70) {
+  if (typeof confetti === "function") {
+    confetti({ particleCount: count, spread: 78, origin: { y: 0.62 } });
+  }
+}
+
+document.getElementById("open-curtain-btn").addEventListener("click", () => {
+  const screen = document.getElementById("curtain-screen");
+  screen.classList.add("open");
+  toggleMusic(true);
+  fireConfetti(90);
+  setTimeout(() => screen.classList.add("gone"), 1350);
 });
 
-(function buildRibbon(){
-  const grid=document.getElementById("ribbon-grid");
-  const slots=[{x:4,y:66,r:-14,p:PHOTOS.closeup},{x:16,y:58,r:-8,p:PHOTOS.smile},{x:26,y:38,r:-4,p:PHOTOS.floral},{x:38,y:20,r:6,p:PHOTOS.bw},{x:52,y:14,r:12,p:PHOTOS.bangles},{x:64,y:28,r:8,p:PHOTOS.purple},{x:58,y:54,r:-6,p:PHOTOS.standing},{x:44,y:66,r:-10,p:PHOTOS.side},{x:32,y:74,r:5,p:PHOTOS.warm},{x:74,y:42,r:10,p:PHOTOS.traditional},{x:82,y:24,r:-5,p:PHOTOS.hibiscus},{x:76,y:68,r:9,p:PHOTOS.bridge},{x:8,y:28,r:-11,p:PHOTOS.flowerOlive},{x:20,y:12,r:7,p:PHOTOS.train}];
-  slots.forEach(s=>{ const img=document.createElement("img"); img.src=s.p; img.alt="Kinjal ribbon photo"; img.className="ribbon-card absolute w-14 h-16 sm:w-[74px] sm:h-[88px] object-cover object-top rounded-lg shadow-md border-2 border-white"; img.style.left=s.x+"%"; img.style.top=s.y+"%"; img.style.transform=`rotate(${s.r}deg)`; img.addEventListener("click",()=>openLightbox(s.p)); grid.appendChild(img); });
-})();
+// Live seconds tick (keeps it celebratory on 25 December)
+setInterval(() => {
+  const now = new Date();
+  const s = String(now.getSeconds()).padStart(2, "0");
+  document.getElementById("cd-secs").textContent = s;
+}, 1000);
 
-let poppedSet=new Set();
-const popSlots=document.querySelectorAll(".pop-slot"), popCounter=document.getElementById("pop-counter"), popDoneMsg=document.getElementById("pop-done-msg");
-popSlots.forEach(slot=>{ const b=slot.querySelector(".glossy-balloon"); b.addEventListener("click",()=>{ const idx=slot.dataset.idx; if(poppedSet.has(idx))return; poppedSet.add(idx); slot.classList.add("popped"); playPopSfx(); popCounter.textContent=`${poppedSet.size}/4 POPPED`; const r=b.getBoundingClientRect(); if(typeof confetti==="function") confetti({particleCount:38,spread:60,origin:{x:(r.left+r.width/2)/window.innerWidth,y:(r.top+r.height/2)/window.innerHeight},colors:["#ff7aa8","#b18cff","#6fd3f5","#ffbe5c","#ffffff"]}); if(poppedSet.size===4){popDoneMsg.classList.remove("hidden"); setTimeout(()=>fireConfetti(100),220);} }); });
-document.getElementById("pop-reset-btn").addEventListener("click",()=>{ poppedSet.clear(); popCounter.textContent="0/4 POPPED"; popDoneMsg.classList.add("hidden"); popSlots.forEach(s=>s.classList.remove("popped")); });
+// ===== SECTION 2: AGE 13 -> 13 BURST & BALLOONS =====
+const BALLOON_COLORS = ["#ff6fa1", "#ffb347", "#7c6cf0", "#49c6e5", "#ffd166", "#ff758f"];
+let ageTurned = false;
+document.getElementById("age-trigger").addEventListener("click", function() {
+  this.classList.remove("burst");
+  void this.offsetWidth;
+  this.classList.add("burst");
+  if (!ageTurned) {
+    setTimeout(() => { this.textContent = "14"; }, 260);
+    ageTurned = true;
+  }
+  document.getElementById("age-status").textContent = "Happy 14th Birthday, Kinjal! ✨";
+  fireConfetti(120);
+  playPopSfx();
 
-(function buildPolaroids(){
-  const board=document.getElementById("polaroid-board");
-  const cards=[{src:PHOTOS.closeup,label:"Cutie",left:"4%",top:"8%",rot:-7},{src:PHOTOS.floral,label:"Dream Girl",left:"26%",top:"14%",rot:5},{src:PHOTOS.bw,label:"Queen",left:"50%",top:"6%",rot:-4},{src:PHOTOS.smile,label:"Radiant",left:"72%",top:"12%",rot:8},{src:PHOTOS.bangles,label:"Always You",left:"12%",top:"50%",rot:6},{src:PHOTOS.traditional,label:"Royal",left:"40%",top:"48%",rot:-5},{src:PHOTOS.hibiscus,label:"Cutest",left:"66%",top:"52%",rot:4},{src:PHOTOS.bridge,label:"Golden Soul",left:"80%",top:"44%",rot:-6}];
-  let zTop=10;
-  cards.forEach(c=>{
-    const el=document.createElement("div"); el.className="polaroid"; el.style.left=c.left; el.style.top=c.top; el.style.transform=`rotate(${c.rot}deg)`; el.style.zIndex=zTop++;
-    el.innerHTML=`<span class="absolute -top-2 left-1/2 -translate-x-1/2 text-rose-500 text-sm drop-shadow">♥</span><img src="${c.src}" alt="${c.label}"><div class="font-script text-center text-lg text-neutral-800 mt-1.5 leading-none">${c.label}</div>`;
-    let dragging=false,sx=0,sy=0,ox=0,oy=0;
-    el.addEventListener("pointerdown",e=>{dragging=true; el.setPointerCapture(e.pointerId); el.style.zIndex=++zTop; const br=board.getBoundingClientRect(),er=el.getBoundingClientRect(); sx=e.clientX; sy=e.clientY; ox=er.left-br.left; oy=er.top-br.top;});
-    el.addEventListener("pointermove",e=>{if(!dragging)return; el.style.left=Math.max(0,Math.min(board.clientWidth-el.offsetWidth,ox+(e.clientX-sx)))+"px"; el.style.top=Math.max(0,Math.min(board.clientHeight-el.offsetHeight,oy+(e.clientY-sy)))+"px";});
-    el.addEventListener("pointerup",()=>{dragging=false;}); board.appendChild(el);
+  for (let i = 0; i < 12; i++) {
+    const b = document.createElement("div");
+    b.className = "float-balloon";
+    const size = 44 + Math.random() * 28;
+    b.style.width = size + "px";
+    b.style.height = (size * 1.2) + "px";
+    b.style.left = (6 + Math.random() * 88) + "vw";
+    b.style.background = `radial-gradient(circle at 32% 30%, #fff8, ${BALLOON_COLORS[i % BALLOON_COLORS.length]} 70%)`;
+    b.style.animationDuration = (3.4 + Math.random() * 1.8) + "s";
+    document.body.appendChild(b);
+    setTimeout(() => b.remove(), 5500);
+  }
+});
+
+// ===== SECTION 3: CURVED PHOTO RIBBON =====
+(function buildRibbon() {
+  const grid = document.getElementById("ribbon-grid");
+  const slots = [
+    { x: 4, y: 66, r: -14, p: PHOTOS.closeup },
+    { x: 16, y: 58, r: -8, p: PHOTOS.smile },
+    { x: 26, y: 38, r: -4, p: PHOTOS.floral },
+    { x: 38, y: 20, r: 6, p: PHOTOS.bw },
+    { x: 52, y: 14, r: 12, p: PHOTOS.bangles },
+    { x: 64, y: 28, r: 8, p: PHOTOS.purple },
+    { x: 58, y: 54, r: -6, p: PHOTOS.standing },
+    { x: 44, y: 66, r: -10, p: PHOTOS.side },
+    { x: 32, y: 74, r: 5, p: PHOTOS.warm },
+    { x: 74, y: 42, r: 10, p: PHOTOS.traditional },
+    { x: 82, y: 24, r: -5, p: PHOTOS.hibiscus },
+    { x: 76, y: 68, r: 9, p: PHOTOS.bridge },
+    { x: 8, y: 28, r: -11, p: PHOTOS.flowerOlive },
+    { x: 20, y: 12, r: 7, p: PHOTOS.train }
+  ];
+  slots.forEach((s) => {
+    const img = document.createElement("img");
+    img.src = s.p;
+    img.alt = "Kinjal ribbon photo";
+    img.className = "ribbon-card absolute w-14 h-16 sm:w-[74px] sm:h-[88px] object-cover object-top rounded-lg shadow-md border-2 border-white";
+    img.style.left = s.x + "%";
+    img.style.top = s.y + "%";
+    img.style.transform = `rotate(${s.r}deg)`;
+    img.addEventListener("click", () => openLightbox(s.p));
+    grid.appendChild(img);
   });
 })();
 
-const noteModal=document.getElementById("note-modal");
-document.getElementById("butterfly-trigger").addEventListener("click",()=>{noteModal.classList.remove("hidden"); noteModal.classList.add("flex"); fireConfetti(45);});
-document.getElementById("note-close").addEventListener("click",()=>{noteModal.classList.add("hidden"); noteModal.classList.remove("flex");});
-noteModal.addEventListener("click",e=>{if(e.target===noteModal){noteModal.classList.add("hidden"); noteModal.classList.remove("flex");}});
+// ===== SECTION 4: POP ALL 4 BALLOONS =====
+let poppedSet = new Set();
+const popSlots = document.querySelectorAll(".pop-slot");
+const popCounter = document.getElementById("pop-counter");
+const popDoneMsg = document.getElementById("pop-done-msg");
 
-const MAG_PAGES=[
-  ()=>`<div class="grid grid-cols-1 md:grid-cols-2 min-h-[420px]"><div class="relative bg-neutral-900 min-h-[300px]"><img src="${PHOTOS.traditional}" class="w-full h-full object-cover object-top" alt="Magazine Cover"><div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 flex flex-col justify-between p-6 text-white"><div class="font-serif-ed text-5xl sm:text-6xl tracking-[0.18em] text-center font-bold">VOGUE</div><div class="text-center"><div class="uppercase tracking-[0.28em] text-[10px] text-amber-200 mb-1">Birthday Special Edition</div><div class="font-serif-ed text-3xl sm:text-4xl font-bold">KINJAL</div><div class="text-xs text-amber-100/80 mt-1">25 DECEMBER · ISSUE #14</div></div></div></div><div class="p-8 sm:p-10 flex flex-col justify-center bg-[#fffdf9]"><p class="uppercase tracking-[0.24em] text-xs text-amber-700 font-semibold mb-3">Inside This Issue</p><h3 class="font-serif-ed text-3xl font-bold text-neutral-900 mb-5">Celebrating Fourteen Years of Light</h3><ul class="space-y-3 text-sm text-neutral-700 border-t border-neutral-200 pt-5"><li class="flex justify-between"><span>01 · Cover Portrait &amp; Intro</span><span class="font-mono text-amber-700">p.01</span></li><li class="flex justify-between"><span>02 · Who's That Girl?</span><span class="font-mono text-amber-700">p.02</span></li><li class="flex justify-between"><span>03 · Favorites &amp; Soundtrack</span><span class="font-mono text-amber-700">p.03</span></li><li class="flex justify-between"><span>04 · Heart Gallery Collage</span><span class="font-mono text-amber-700">p.04</span></li><li class="flex justify-between"><span>05 · Birthday Editorial Note</span><span class="font-mono text-amber-700">p.05</span></li></ul></div></div>`,
-  ()=>`<div class="grid grid-cols-1 md:grid-cols-2 min-h-[420px]"><div class="p-8 sm:p-10 flex flex-col justify-center bg-[#fffdf9]"><p class="uppercase tracking-[0.24em] text-xs text-amber-700 font-semibold mb-2">Feature Story</p><h3 class="font-serif-ed text-4xl font-bold text-neutral-900 mb-4">Who's That Girl?</h3><p class="text-sm text-neutral-600 leading-relaxed mb-4">Graceful smile, effortless charm, and a vibe that brightens every single room — Kinjal turns ordinary days into warm memories without even trying.</p><p class="text-sm text-neutral-600 leading-relaxed">From festive sarees to timeless candid portraits, every frame captures a spark that is uniquely hers.</p></div><div class="grid grid-cols-2 gap-2 p-4 bg-[#faf5ec]"><img src="${PHOTOS.closeup}" class="w-full h-48 sm:h-full object-cover object-top rounded-lg" alt="Kinjal"><img src="${PHOTOS.floral}" class="w-full h-48 sm:h-full object-cover object-top rounded-lg" alt="Kinjal floral"></div></div>`,
-  ()=>`<div class="grid grid-cols-1 md:grid-cols-2 min-h-[420px]"><div class="p-8 bg-neutral-900 text-amber-50 flex flex-col justify-center items-center text-center"><img src="${PHOTOS.bw}" class="w-40 h-40 rounded-2xl object-cover shadow-2xl mb-5 border border-amber-200/30" alt="Track cover"><div class="uppercase tracking-[0.22em] text-[10px] text-amber-300 mb-1">Mood of the Year</div><h3 class="font-serif-ed text-2xl font-bold mb-1">Kinjal's Birthday Mix</h3><p class="text-xs text-amber-100/70">Warm · Dreamy · Unstoppable</p></div><div class="grid grid-cols-2 gap-2 p-4 bg-[#fffdf9]"><img src="${PHOTOS.bangles}" class="w-full h-44 object-cover object-top rounded-lg" alt="Bangles"><img src="${PHOTOS.side}" class="w-full h-44 object-cover object-top rounded-lg" alt="Side pose"><img src="${PHOTOS.warm}" class="col-span-2 w-full h-44 object-cover rounded-lg" alt="Warm smile"></div></div>`,
-  ()=>`<div class="p-8 sm:p-10 bg-[#fffdf9] min-h-[420px] flex flex-col items-center justify-center text-center"><p class="uppercase tracking-[0.24em] text-xs text-amber-700 font-semibold mb-2">Signature Spread</p><h3 class="font-serif-ed text-3xl sm:text-4xl font-bold mb-6">My Favorite Memories</h3><div class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-w-xl w-full"><img src="${PHOTOS.closeup}" class="h-24 w-full object-cover object-top rounded-xl" alt=""><img src="${PHOTOS.smile}" class="h-24 w-full object-cover object-top rounded-xl" alt=""><img src="${PHOTOS.floral}" class="h-24 w-full object-cover object-top rounded-xl" alt=""><img src="${PHOTOS.bw}" class="h-24 w-full object-cover object-top rounded-xl" alt=""><img src="${PHOTOS.hibiscus}" class="h-24 w-full object-cover object-top rounded-xl" alt=""><img src="${PHOTOS.flowerOlive}" class="h-24 w-full object-cover object-top rounded-xl" alt=""><img src="${PHOTOS.train}" class="h-24 w-full object-cover object-top rounded-xl" alt=""><img src="${PHOTOS.bridge}" class="h-24 w-full object-cover object-top rounded-xl" alt=""></div></div>`,
-  ()=>`<div class="grid grid-cols-1 md:grid-cols-2 min-h-[420px]"><div class="p-8 sm:p-10 flex flex-col justify-center bg-[#fffdf9]"><p class="uppercase tracking-[0.24em] text-xs text-amber-700 font-semibold mb-2">Closing Letter</p><h3 class="font-serif-ed text-3xl sm:text-4xl font-bold mb-4">Keep Shining, Kinjal</h3><p class="text-sm text-neutral-600 leading-relaxed mb-4">May this new chapter wrap you in confidence, big dreams, good health, and endless laughter with everyone you love.</p><p class="font-script text-2xl text-amber-700">Happiest Birthday · 25 December ♥</p></div><div class="bg-[#faf5ec] p-4 flex items-center justify-center"><img src="${PHOTOS.bdayCollage}" class="max-h-[380px] rounded-xl shadow-lg object-contain" alt="Birthday Collage"></div></div>`
+popSlots.forEach((slot) => {
+  const balloon = slot.querySelector(".glossy-balloon");
+  balloon.addEventListener("click", () => {
+    const idx = slot.dataset.idx;
+    if (poppedSet.has(idx)) return;
+    poppedSet.add(idx);
+    slot.classList.add("popped");
+    playPopSfx();
+    popCounter.textContent = `${poppedSet.size}/4 POPPED`;
+
+    const rect = balloon.getBoundingClientRect();
+    if (typeof confetti === "function") {
+      confetti({
+        particleCount: 38,
+        spread: 60,
+        origin: {
+          x: (rect.left + rect.width / 2) / window.innerWidth,
+          y: (rect.top + rect.height / 2) / window.innerHeight
+        },
+        colors: ["#ff7aa8", "#b18cff", "#6fd3f5", "#ffbe5c", "#ffffff"]
+      });
+    }
+
+    if (poppedSet.size === 4) {
+      popDoneMsg.classList.remove("hidden");
+      setTimeout(() => fireConfetti(100), 220);
+    }
+  });
+});
+
+document.getElementById("pop-reset-btn").addEventListener("click", () => {
+  poppedSet.clear();
+  popCounter.textContent = "0/4 POPPED";
+  popDoneMsg.classList.add("hidden");
+  popSlots.forEach((s) => s.classList.remove("popped"));
+});
+
+// ===== SECTION 5: DRAGGABLE POLAROIDS & BUTTERFLY =====
+(function buildPolaroids() {
+  const board = document.getElementById("polaroid-board");
+  const cards = [
+    { src: PHOTOS.closeup, label: "Cutie", left: "4%", top: "8%", rot: -7 },
+    { src: PHOTOS.floral, label: "Dream Girl", left: "26%", top: "14%", rot: 5 },
+    { src: PHOTOS.bw, label: "Queen", left: "50%", top: "6%", rot: -4 },
+    { src: PHOTOS.smile, label: "Radiant", left: "72%", top: "12%", rot: 8 },
+    { src: PHOTOS.bangles, label: "Always You", left: "12%", top: "50%", rot: 6 },
+    { src: PHOTOS.traditional, label: "Royal", left: "40%", top: "48%", rot: -5 },
+    { src: PHOTOS.hibiscus, label: "Cutest", left: "66%", top: "52%", rot: 4 },
+    { src: PHOTOS.bridge, label: "Golden Soul", left: "80%", top: "44%", rot: -6 }
+  ];
+  let zTop = 10;
+
+  cards.forEach((c) => {
+    const el = document.createElement("div");
+    el.className = "polaroid";
+    el.style.left = c.left;
+    el.style.top = c.top;
+    el.style.transform = `rotate(${c.rot}deg)`;
+    el.style.zIndex = zTop++;
+    el.innerHTML = `
+      <span class="absolute -top-2 left-1/2 -translate-x-1/2 text-rose-500 text-sm drop-shadow">♥</span>
+      <img src="${c.src}" alt="${c.label}">
+      <div class="font-script text-center text-lg text-neutral-800 mt-1.5 leading-none">${c.label}</div>
+    `;
+
+    let dragging = false, startX = 0, startY = 0, origX = 0, origY = 0;
+    el.addEventListener("pointerdown", (e) => {
+      dragging = true;
+      el.setPointerCapture(e.pointerId);
+      el.style.zIndex = ++zTop;
+      const bRect = board.getBoundingClientRect();
+      const eRect = el.getBoundingClientRect();
+      startX = e.clientX;
+      startY = e.clientY;
+      origX = eRect.left - bRect.left;
+      origY = eRect.top - bRect.top;
+    });
+    el.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      const maxW = board.clientWidth - el.offsetWidth;
+      const maxH = board.clientHeight - el.offsetHeight;
+      el.style.left = Math.max(0, Math.min(maxW, origX + dx)) + "px";
+      el.style.top = Math.max(0, Math.min(maxH, origY + dy)) + "px";
+    });
+    el.addEventListener("pointerup", () => { dragging = false; });
+    board.appendChild(el);
+  });
+})();
+
+const noteModal = document.getElementById("note-modal");
+document.getElementById("butterfly-trigger").addEventListener("click", () => {
+  noteModal.classList.remove("hidden");
+  noteModal.classList.add("flex");
+  fireConfetti(45);
+});
+document.getElementById("note-close").addEventListener("click", () => {
+  noteModal.classList.add("hidden");
+  noteModal.classList.remove("flex");
+});
+noteModal.addEventListener("click", (e) => {
+  if (e.target === noteModal) {
+    noteModal.classList.add("hidden");
+    noteModal.classList.remove("flex");
+  }
+});
+
+// ===== SECTION 6: 3D FLIP MAGAZINE =====
+const MAG_PAGES = [
+  () => `
+    <div class="grid grid-cols-1 md:grid-cols-2 min-h-[420px]">
+      <div class="relative bg-neutral-900 min-h-[300px]">
+        <img src="${PHOTOS.traditional}" class="w-full h-full object-cover object-top" alt="Magazine Cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/35 flex flex-col justify-between p-6 text-white">
+          <div class="font-serif-ed text-5xl sm:text-6xl tracking-[0.18em] text-center font-bold">VOGUE</div>
+          <div class="text-center">
+            <div class="uppercase tracking-[0.28em] text-[10px] text-amber-200 mb-1">Birthday Special Edition</div>
+            <div class="font-serif-ed text-3xl sm:text-4xl font-bold">KINJAL</div>
+            <div class="text-xs text-amber-100/80 mt-1">25 DECEMBER · ISSUE #14</div>
+          </div>
+        </div>
+      </div>
+      <div class="p-8 sm:p-10 flex flex-col justify-center bg-[#fffdf9]">
+        <p class="uppercase tracking-[0.24em] text-xs text-amber-700 font-semibold mb-3">Inside This Issue</p>
+        <h3 class="font-serif-ed text-3xl font-bold text-neutral-900 mb-5">Celebrating Fourteen Years of Light</h3>
+        <ul class="space-y-3 text-sm text-neutral-700 border-t border-neutral-200 pt-5">
+          <li class="flex justify-between"><span>01 · Cover Portrait &amp; Intro</span><span class="font-mono text-amber-700">p.01</span></li>
+          <li class="flex justify-between"><span>02 · Who's That Girl?</span><span class="font-mono text-amber-700">p.02</span></li>
+          <li class="flex justify-between"><span>03 · Favorites &amp; Soundtrack</span><span class="font-mono text-amber-700">p.03</span></li>
+          <li class="flex justify-between"><span>04 · Heart Gallery Collage</span><span class="font-mono text-amber-700">p.04</span></li>
+          <li class="flex justify-between"><span>05 · Birthday Editorial Note</span><span class="font-mono text-amber-700">p.05</span></li>
+        </ul>
+      </div>
+    </div>`,
+  () => `
+    <div class="grid grid-cols-1 md:grid-cols-2 min-h-[420px]">
+      <div class="p-8 sm:p-10 flex flex-col justify-center bg-[#fffdf9]">
+        <p class="uppercase tracking-[0.24em] text-xs text-amber-700 font-semibold mb-2">Feature Story</p>
+        <h3 class="font-serif-ed text-4xl font-bold text-neutral-900 mb-4">Who's That Girl?</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+          Graceful smile, effortless charm, and a vibe that brightens every single room — Kinjal turns ordinary days into warm memories without even trying.
+        </p>
+        <p class="text-sm text-neutral-600 leading-relaxed">
+          From festive sarees to timeless candid portraits, every frame captures a spark that is uniquely hers.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 p-4 bg-[#faf5ec]">
+        <img src="${PHOTOS.closeup}" class="w-full h-48 sm:h-full object-cover object-top rounded-lg" alt="Kinjal">
+        <img src="${PHOTOS.floral}" class="w-full h-48 sm:h-full object-cover object-top rounded-lg" alt="Kinjal floral">
+      </div>
+    </div>`,
+  () => `
+    <div class="grid grid-cols-1 md:grid-cols-2 min-h-[420px]">
+      <div class="p-8 bg-neutral-900 text-amber-50 flex flex-col justify-center items-center text-center">
+        <img src="${PHOTOS.bw}" class="w-40 h-40 rounded-2xl object-cover shadow-2xl mb-5 border border-amber-200/30" alt="Track cover">
+        <div class="uppercase tracking-[0.22em] text-[10px] text-amber-300 mb-1">Mood of the Year</div>
+        <h3 class="font-serif-ed text-2xl font-bold mb-1">Kinjal's Birthday Mix</h3>
+        <p class="text-xs text-amber-100/70">Warm · Dreamy · Unstoppable</p>
+      </div>
+      <div class="grid grid-cols-2 gap-2 p-4 bg-[#fffdf9]">
+        <img src="${PHOTOS.bangles}" class="w-full h-44 object-cover object-top rounded-lg" alt="Bangles">
+        <img src="${PHOTOS.side}" class="w-full h-44 object-cover object-top rounded-lg" alt="Side pose">
+        <img src="${PHOTOS.warm}" class="col-span-2 w-full h-44 object-cover rounded-lg" alt="Warm smile">
+      </div>
+    </div>`,
+  () => `
+    <div class="p-8 sm:p-10 bg-[#fffdf9] min-h-[420px] flex flex-col items-center justify-center text-center">
+      <p class="uppercase tracking-[0.24em] text-xs text-amber-700 font-semibold mb-2">Signature Spread</p>
+      <h3 class="font-serif-ed text-3xl sm:text-4xl font-bold mb-6">My Favorite Memories</h3>
+      <div class="grid grid-cols-3 sm:grid-cols-4 gap-2 max-w-xl w-full">
+        <img src="${PHOTOS.closeup}" class="h-24 w-full object-cover object-top rounded-xl" alt="">
+        <img src="${PHOTOS.smile}" class="h-24 w-full object-cover object-top rounded-xl" alt="">
+        <img src="${PHOTOS.floral}" class="h-24 w-full object-cover object-top rounded-xl" alt="">
+        <img src="${PHOTOS.bw}" class="h-24 w-full object-cover object-top rounded-xl" alt="">
+        <img src="${PHOTOS.hibiscus}" class="h-24 w-full object-cover object-top rounded-xl" alt="">
+        <img src="${PHOTOS.flowerOlive}" class="h-24 w-full object-cover object-top rounded-xl" alt="">
+        <img src="${PHOTOS.train}" class="h-24 w-full object-cover object-top rounded-xl" alt="">
+        <img src="${PHOTOS.bridge}" class="h-24 w-full object-cover object-top rounded-xl" alt="">
+      </div>
+    </div>`,
+  () => `
+    <div class="grid grid-cols-1 md:grid-cols-2 min-h-[420px]">
+      <div class="p-8 sm:p-10 flex flex-col justify-center bg-[#fffdf9]">
+        <p class="uppercase tracking-[0.24em] text-xs text-amber-700 font-semibold mb-2">Closing Letter</p>
+        <h3 class="font-serif-ed text-3xl sm:text-4xl font-bold mb-4">Keep Shining, Kinjal</h3>
+        <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+          May this new chapter wrap you in confidence, big dreams, good health, and endless laughter with everyone you love.
+        </p>
+        <p class="font-script text-2xl text-amber-700">Happiest Birthday · 25 December ♥</p>
+      </div>
+      <div class="bg-[#faf5ec] p-4 flex items-center justify-center">
+        <img src="${PHOTOS.bdayCollage}" class="max-h-[380px] rounded-xl shadow-lg object-contain" alt="Birthday Collage">
+      </div>
+    </div>`
 ];
-let magIdx=0, magAutoTimer=null;
-const magContainer=document.getElementById("mag-container"), magInd=document.getElementById("mag-indicator");
-function renderMag(i){ magContainer.classList.add("switching"); setTimeout(()=>{ magIdx=(i+MAG_PAGES.length)%MAG_PAGES.length; magContainer.innerHTML=MAG_PAGES[magIdx](); magInd.textContent=`${magIdx+1} / ${MAG_PAGES.length}`; magContainer.classList.remove("switching"); },180); }
-magContainer.innerHTML=MAG_PAGES[0]();
-document.getElementById("mag-prev").addEventListener("click",()=>renderMag(magIdx-1));
-document.getElementById("mag-next").addEventListener("click",()=>renderMag(magIdx+1));
-document.getElementById("mag-auto").addEventListener("click",function(){ if(magAutoTimer){clearInterval(magAutoTimer); magAutoTimer=null; this.textContent="▶ AUTO PLAY";}else{magAutoTimer=setInterval(()=>renderMag(magIdx+1),3200); this.textContent="❚❚ STOP";} });
 
-let slideIdx=0;
-const sliderTrack=document.getElementById("slider-track"), gridEl=document.getElementById("gallery-grid-view");
-ALL_PHOTO_LIST.forEach(item=>{
-  const s=document.createElement("div"); s.className="min-w-full relative h-[360px] sm:h-[460px] flex items-center justify-center bg-neutral-900";
-  s.innerHTML=`<img src="${item.src}" alt="${item.caption}" class="w-full h-full object-contain cursor-pointer"><div class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/65 backdrop-blur px-4 py-1 text-xs text-amber-100 border border-white/15">${item.caption}</div>`;
-  s.querySelector("img").addEventListener("click",()=>openLightbox(item.src)); sliderTrack.appendChild(s);
-  const g=document.createElement("div"); g.className="overflow-hidden rounded-xl border border-white/10 bg-neutral-900 aspect-[3/4] cursor-pointer group";
-  g.innerHTML=`<img src="${item.src}" alt="${item.caption}" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500">`;
-  g.addEventListener("click",()=>openLightbox(item.src)); gridEl.appendChild(g);
-});
-function moveSlide(n){ slideIdx=(n+ALL_PHOTO_LIST.length)%ALL_PHOTO_LIST.length; sliderTrack.style.transform=`translateX(-${slideIdx*100}%)`; }
-document.getElementById("slider-prev").addEventListener("click",()=>moveSlide(slideIdx-1));
-document.getElementById("slider-next").addEventListener("click",()=>moveSlide(slideIdx+1));
-const viewSliderBtn=document.getElementById("view-slider-btn"), viewGridBtn=document.getElementById("view-grid-btn"), sliderView=document.getElementById("gallery-slider-view");
-viewSliderBtn.addEventListener("click",()=>{sliderView.classList.remove("hidden"); gridEl.classList.add("hidden"); viewSliderBtn.className="rounded-full px-4 py-1.5 text-xs font-semibold bg-amber-300 text-neutral-950 transition"; viewGridBtn.className="rounded-full px-4 py-1.5 text-xs font-semibold text-amber-100 hover:text-white transition";});
-viewGridBtn.addEventListener("click",()=>{sliderView.classList.add("hidden"); gridEl.classList.remove("hidden"); viewGridBtn.className="rounded-full px-4 py-1.5 text-xs font-semibold bg-amber-300 text-neutral-950 transition"; viewSliderBtn.className="rounded-full px-4 py-1.5 text-xs font-semibold text-amber-100 hover:text-white transition";});
+let magIdx = 0;
+let magAutoTimer = null;
+const magContainer = document.getElementById("mag-container");
+const magInd = document.getElementById("mag-indicator");
 
-const scCanvas=document.getElementById("scratch-canvas"), scWrap=document.getElementById("scratch-wrap"), scCtx=scCanvas.getContext("2d"); let scDrawing=false;
-function initScratch(){ const r=scWrap.getBoundingClientRect(), w=Math.max(300,Math.round(r.width)), h=Math.max(260,Math.round(r.height)); scCanvas.width=w; scCanvas.height=h; scCtx.globalCompositeOperation="source-over"; scCtx.fillStyle="#f4ede2"; scCtx.fillRect(0,0,w,h); scCtx.strokeStyle="#d9822b"; scCtx.lineWidth=2; scCtx.setLineDash([8,6]); scCtx.strokeRect(18,18,w-36,h-36); scCtx.setLineDash([]); scCtx.fillStyle="#8a5a2b"; scCtx.font="italic 18px Georgia, serif"; scCtx.textAlign="center"; scCtx.fillText("Wishing you the best day",w/2,h/2-22); scCtx.fillStyle="#221d18"; scCtx.font="bold 40px Georgia, serif"; scCtx.fillText("Happy Birthday",w/2,h/2+24); scCtx.fillStyle="#a37b52"; scCtx.font="13px -apple-system, sans-serif"; scCtx.fillText("Rub / scratch here to reveal the surprise ✨",w/2,h/2+60); scCtx.globalCompositeOperation="destination-out"; }
-function scratchAt(e){ if(!scDrawing)return; const r=scCanvas.getBoundingClientRect(); scCtx.beginPath(); scCtx.arc((e.clientX-r.left)*(scCanvas.width/r.width),(e.clientY-r.top)*(scCanvas.height/r.height),34,0,Math.PI*2); scCtx.fill(); }
-scCanvas.addEventListener("pointerdown",e=>{scDrawing=true; scratchAt(e);}); scCanvas.addEventListener("pointermove",scratchAt); window.addEventListener("pointerup",()=>{scDrawing=false;}); window.addEventListener("resize",()=>initScratch());
-document.getElementById("scratch-reveal-all").addEventListener("click",()=>{scCtx.clearRect(0,0,scCanvas.width,scCanvas.height); fireConfetti(60);});
-document.getElementById("scratch-reset").addEventListener("click",initScratch);
+function renderMag(idx) {
+  magContainer.classList.add("switching");
+  setTimeout(() => {
+    magIdx = (idx + MAG_PAGES.length) % MAG_PAGES.length;
+    magContainer.innerHTML = MAG_PAGES[magIdx]();
+    magInd.textContent = `${magIdx + 1} / ${MAG_PAGES.length}`;
+    magContainer.classList.remove("switching");
+  }, 180);
+}
+magContainer.innerHTML = MAG_PAGES[0]();
 
-const idCard=document.getElementById("id-card");
-idCard.addEventListener("click",()=>idCard.classList.toggle("flipped"));
-idCard.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault(); idCard.classList.toggle("flipped");}});
-
-document.getElementById("chat-form").addEventListener("submit",e=>{
-  e.preventDefault(); const inp=document.getElementById("chat-input"), txt=inp.value.trim(); if(!txt)return;
-  const box=document.getElementById("chat-messages"), w=document.createElement("div"), b=document.createElement("div");
-  w.className="flex justify-end"; b.className="max-w-[82%] rounded-2xl rounded-tr-sm bg-amber-300 text-neutral-950 px-3.5 py-2.5 shadow";
-  b.textContent=txt; w.appendChild(b); box.appendChild(w); box.scrollTop=box.scrollHeight; inp.value=""; fireConfetti(28);
+document.getElementById("mag-prev").addEventListener("click", () => renderMag(magIdx - 1));
+document.getElementById("mag-next").addEventListener("click", () => renderMag(magIdx + 1));
+document.getElementById("mag-auto").addEventListener("click", function() {
+  if (magAutoTimer) {
+    clearInterval(magAutoTimer);
+    magAutoTimer = null;
+    this.textContent = "▶ AUTO PLAY";
+  } else {
+    magAutoTimer = setInterval(() => renderMag(magIdx + 1), 3200);
+    this.textContent = "❚❚ STOP";
+  }
 });
 
-const lb=document.getElementById("lightbox-modal"), lbImg=document.getElementById("lightbox-img");
-function openLightbox(src){ lbImg.src=src; lb.classList.remove("hidden"); lb.classList.add("flex"); }
-document.getElementById("lightbox-close").addEventListener("click",()=>{lb.classList.add("hidden"); lb.classList.remove("flex");});
-lb.addEventListener("click",e=>{if(e.target===lb){lb.classList.add("hidden"); lb.classList.remove("flex");}});
+// ===== SECTION 7: GALLERY SLIDER & GRID =====
+let slideIdx = 0;
+const sliderTrack = document.getElementById("slider-track");
+const gridEl = document.getElementById("gallery-grid-view");
 
-window.addEventListener("load",()=>initScratch());
+ALL_PHOTO_LIST.forEach((item) => {
+  const slide = document.createElement("div");
+  slide.className = "min-w-full relative h-[360px] sm:h-[460px] flex items-center justify-center bg-neutral-900";
+  slide.innerHTML = `
+    <img src="${item.src}" alt="${item.caption}" class="w-full h-full object-contain cursor-pointer">
+    <div class="absolute bottom-4 left-1/2 -translate-x-1/2 rounded-full bg-black/65 backdrop-blur px-4 py-1 text-xs text-amber-100 border border-white/15">${item.caption}</div>
+  `;
+  slide.querySelector("img").addEventListener("click", () => openLightbox(item.src));
+  sliderTrack.appendChild(slide);
+
+  const g = document.createElement("div");
+  g.className = "overflow-hidden rounded-xl border border-white/10 bg-neutral-900 aspect-[3/4] cursor-pointer group";
+  g.innerHTML = `<img src="${item.src}" alt="${item.caption}" class="w-full h-full object-cover object-top group-hover:scale-110 transition duration-500">`;
+  g.addEventListener("click", () => openLightbox(item.src));
+  gridEl.appendChild(g);
+});
+
+function moveSlide(n) {
+  slideIdx = (n + ALL_PHOTO_LIST.length) % ALL_PHOTO_LIST.length;
+  sliderTrack.style.transform = `translateX(-${slideIdx * 100}%)`;
+}
+document.getElementById("slider-prev").addEventListener("click", () => moveSlide(slideIdx - 1));
+document.getElementById("slider-next").addEventListener("click", () => moveSlide(slideIdx + 1));
+
+const viewSliderBtn = document.getElementById("view-slider-btn");
+const viewGridBtn = document.getElementById("view-grid-btn");
+const sliderView = document.getElementById("gallery-slider-view");
+
+viewSliderBtn.addEventListener("click", () => {
+  sliderView.classList.remove("hidden");
+  gridEl.classList.add("hidden");
+  viewSliderBtn.className = "rounded-full px-4 py-1.5 text-xs font-semibold bg-amber-300 text-neutral-950 transition";
+  viewGridBtn.className = "rounded-full px-4 py-1.5 text-xs font-semibold text-amber-100 hover:text-white transition";
+});
+viewGridBtn.addEventListener("click", () => {
+  sliderView.classList.add("hidden");
+  gridEl.classList.remove("hidden");
+  viewGridBtn.className = "rounded-full px-4 py-1.5 text-xs font-semibold bg-amber-300 text-neutral-950 transition";
+  viewSliderBtn.className = "rounded-full px-4 py-1.5 text-xs font-semibold text-amber-100 hover:text-white transition";
+});
+
+// ===== SECTION 8: SCRATCH CANVAS =====
+const scCanvas = document.getElementById("scratch-canvas");
+const scWrap = document.getElementById("scratch-wrap");
+const scCtx = scCanvas.getContext("2d");
+let scDrawing = false;
+
+function initScratch() {
+  const rect = scWrap.getBoundingClientRect();
+  const w = Math.max(300, Math.round(rect.width));
+  const h = Math.max(260, Math.round(rect.height));
+  scCanvas.width = w;
+  scCanvas.height = h;
+  scCtx.globalCompositeOperation = "source-over";
+  scCtx.fillStyle = "#f4ede2";
+  scCtx.fillRect(0, 0, w, h);
+
+  // Decorative foil border
+  scCtx.strokeStyle = "#d9822b";
+  scCtx.lineWidth = 2;
+  scCtx.setLineDash([8, 6]);
+  scCtx.strokeRect(18, 18, w - 36, h - 36);
+  scCtx.setLineDash([]);
+
+  // Center text
+  scCtx.fillStyle = "#8a5a2b";
+  scCtx.font = "italic 18px Georgia, serif";
+  scCtx.textAlign = "center";
+  scCtx.fillText("Wishing you the best day", w / 2, h / 2 - 22);
+
+  scCtx.fillStyle = "#221d18";
+  scCtx.font = "bold 40px Georgia, serif";
+  scCtx.fillText("Happy Birthday", w / 2, h / 2 + 24);
+
+  scCtx.fillStyle = "#a37b52";
+  scCtx.font = "13px -apple-system, sans-serif";
+  scCtx.fillText("Rub / scratch here to reveal the surprise ✨", w / 2, h / 2 + 60);
+
+  scCtx.globalCompositeOperation = "destination-out";
+}
+
+function scratchAt(e) {
+  if (!scDrawing) return;
+  const r = scCanvas.getBoundingClientRect();
+  const x = (e.clientX - r.left) * (scCanvas.width / r.width);
+  const y = (e.clientY - r.top) * (scCanvas.height / r.height);
+  scCtx.beginPath();
+  scCtx.arc(x, y, 34, 0, Math.PI * 2);
+  scCtx.fill();
+}
+
+scCanvas.addEventListener("pointerdown", (e) => { scDrawing = true; scratchAt(e); });
+scCanvas.addEventListener("pointermove", scratchAt);
+window.addEventListener("pointerup", () => { scDrawing = false; });
+window.addEventListener("resize", () => initScratch());
+document.getElementById("scratch-reveal-all").addEventListener("click", () => {
+  scCtx.clearRect(0, 0, scCanvas.width, scCanvas.height);
+  fireConfetti(60);
+});
+document.getElementById("scratch-reset").addEventListener("click", initScratch);
+
+// ===== SECTION 9: 3D ID CARD FLIP =====
+const idCard = document.getElementById("id-card");
+idCard.addEventListener("click", () => idCard.classList.toggle("flipped"));
+idCard.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    idCard.classList.toggle("flipped");
+  }
+});
+
+// ===== SECTION 10: CHAT WISH INPUT =====
+document.getElementById("chat-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const inp = document.getElementById("chat-input");
+  const txt = inp.value.trim();
+  if (!txt) return;
+  const box = document.getElementById("chat-messages");
+  const wrap = document.createElement("div");
+  wrap.className = "flex justify-end";
+  const bubble = document.createElement("div");
+  bubble.className = "max-w-[82%] rounded-2xl rounded-tr-sm bg-amber-300 text-neutral-950 px-3.5 py-2.5 shadow";
+  bubble.textContent = txt;
+  wrap.appendChild(bubble);
+  box.appendChild(wrap);
+  box.scrollTop = box.scrollHeight;
+  inp.value = "";
+  fireConfetti(28);
+});
+
+// ===== LIGHTBOX =====
+const lb = document.getElementById("lightbox-modal");
+const lbImg = document.getElementById("lightbox-img");
+function openLightbox(src) {
+  lbImg.src = src;
+  lb.classList.remove("hidden");
+  lb.classList.add("flex");
+}
+document.getElementById("lightbox-close").addEventListener("click", () => {
+  lb.classList.add("hidden");
+  lb.classList.remove("flex");
+});
+lb.addEventListener("click", (e) => {
+  if (e.target === lb) {
+    lb.classList.add("hidden");
+    lb.classList.remove("flex");
+  }
+});
+
+window.addEventListener("load", () => {
+  initScratch();
+});
 </script>
 </body>
 </html>
